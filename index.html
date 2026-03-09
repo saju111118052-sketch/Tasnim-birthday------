@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Tasnim!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f2fe;
+            --neon-pink: #ff007f;
+            --soft-pink: #ffccff;
+        }
+
+        body {
+            background-color: #020202;
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Particles Overlay */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999; /* Card er upore thakbe */
+        }
+
+        .neon-title {
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        #year-counter {
+            font-size: 4.5rem;
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        /* Glass Card */
+        .wish-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            width: 85%;
+            max-width: 500px;
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.1);
+            position: relative;
+            z-index: 10;
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .wish-list {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: var(--soft-pink);
+            text-shadow: 0 0 5px #ff66cc;
+        }
+
+        .game-intro-text {
+            font-family: sans-serif;
+            font-size: 1rem;
+            margin-top: 30px;
+            color: var(--neon-blue);
+            letter-spacing: 1px;
+        }
+
+        /* Buttons */
+        .btn-style {
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            padding: 10px 20px;
+            color: white;
+            border-radius: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .btn-style:hover {
+            background: var(--neon-blue);
+            color: black;
+        }
+
+        .hidden { display: none; }
+
+        /* Question Box */
+        #friend-question {
+            margin-top: 20px;
+            padding: 20px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        /* Balloon Animation */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            font-size: 30px;
+            animation: floatUp 4s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes floatUp {
+            to { transform: translateY(-120vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div id="intro-screen">
+        <div class="neon-title">10:03:<span id="year-counter">2008</span></div>
+        <p style="font-size: 1.8rem; margin: 10px;">Happy Birthday My Jamalpuira Bestie ✨</p>
+        <p style="color: #ff99cc; font-size: 1.3rem;">Thukku Mun er bestie 🎁</p>
+        
+        <div style="margin-top: 40px; cursor: pointer;" onclick="startSurprise()">
+            <div style="font-size: 100px; filter: drop-shadow(0 0 20px var(--neon-pink));">🎁</div>
+            <p style="font-family: sans-serif; font-size: 0.8rem; opacity: 0.7;">Tap to reveal!</p>
+        </div>
+    </div>
+
+    <div id="surprise-section" class="hidden">
+        <h1 class="neon-title" style="font-size: 2.5rem; margin-bottom: 20px;">🎉 Happy Birthday Tasnim! 🎈</h1>
+        
+        <div class="wish-card">
+            <div class="wish-list">
+                <p>শুভ জন্মদিন তাসনিম! 🎂</p>
+                <p>তোর মতো এক পিস ফ্রেন্ড পাওয়া ভাগ্যের ব্যাপার। 😂</p>
+                <p>দোয়া করি তোর দিনগুলো হাসিখুশিতে কাটুক। ✨</p>
+                <p>সবসময় পাশে থাকিস, পাগলি একটা! ❤️</p>
+                <p>তোর সব আবদার যেন পূরণ হয়! 🎈</p>
+                <p>জামালপুইরা বেস্টি আমার, সারাজীবন জ্বালিয়ে যাস! 😂</p>
+                <p>তোর হাসিমাখা মুখটা যেন সবসময় এমনই থাকে। 🥂</p>
+                <p>তুই আমার সেই বন্ধু যার সাথে কথা না বললে দিনটাই অসম্পূর্ণ। 🌸</p>
+                <p>থুক্কু মুনের বেস্টি হওয়ার জন্য তোকে স্পেশাল ট্রিট দিতেই হবে! 🎁</p>
+                <p>হয়তো আমাদের প্রতিদিন কথা হয় না, কিন্তু তুই সবসময় আমার দোয়ায় আছিস। ✨</p>
+                <p>তুই যখন হাসিস, পৃথিবীটা একটু বেশি সুন্দর মনে হয়। ❤️</p>
+                <p>তোর সব না বলা কষ্টগুলো যেন হাসিতে পরিণত হয়। 🌸</p>
+                <p>তোর জন্য আজকে অনেকগুলো ভার্চুয়াল হাগ! 🤗</p>
+                <p>তুই আছিস বলেই আমার দিনগুলো রঙিন। লাভ ইউ দোস্ত! ❤️</p>
+            </div>
+
+            <div id="game-start-area">
+                <p class="game-intro-text">A small game test for you!!</p>
+                <button class="btn-style" onclick="showTests()">Start Game</button>
+            </div>
+
+            <div id="test-buttons" class="hidden">
+                <button class="btn-style" onclick="alert('তোর সব অন্ধকার দিন আলোয় ভরে উঠুক! ✨')">Luck Test</button>
+                <button class="btn-style" onclick="alert('তোর জন্য আমার ভালোবাসা সবসময় একই থাকবে! ❤️')">Love Test</button>
+                <button class="btn-style" onclick="alert('আগামী দিনগুলো তোর হাসিতে মুখরিত হোক! 😊')">Future Test</button>
+                <button class="btn-style" onclick="alert('সারা জীবন এভাবেই পাশে থাকিস! 🫂')">Bond Test</button>
+                
+                <div id="friend-question">
+                    <p style="font-size: 1.4rem;">Do you think me as a friend?</p>
+                    <button class="btn-style" onclick="answerYes()">Yes</button>
+                    <button class="btn-style" onclick="answerNo()">No</button>
+                    <p id="result-text" style="font-size: 1.8rem; margin-top: 15px;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music">
+        <source src="https://raw.githubusercontent.com/saju111118052-sketch/Tasnim-birthday------/main/bestie.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // 1. Year Counter
+        let cy = 2008;
+        const interval = setInterval(() => {
+            if (cy >= 2026) clearInterval(interval);
+            else { cy++; document.getElementById('year-counter').innerText = cy; }
+        }, 120);
+
+        // 2. Neon Particles Overlay
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let pArray = [];
+        class P {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.s = Math.random() * 2 + 1;
+                this.sx = Math.random() * 1 - 0.5;
+                this.sy = Math.random() * 1 - 0.5;
+            }
+            update() { this.x += this.sx; this.y += this.sy; }
+            draw() {
+                ctx.fillStyle = 'rgba(0, 242, 254, 0.7)';
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.s, 0, Math.PI*2); ctx.fill();
+            }
+        }
+        for(let i=0; i<70; i++) pArray.push(new P());
+        function anim() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            pArray.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(anim);
+        }
+        anim();
+
+        // 3. Game Functions
+        function startSurprise() {
+            document.getElementById('bg-music').play();
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('surprise-section').classList.remove('hidden');
+        }
+
+        function showTests() {
+            document.getElementById('game-start-area').classList.add('hidden');
+            document.getElementById('test-buttons').classList.remove('hidden');
+        }
+
+        function answerNo() {
+            document.getElementById('result-text').innerText = "🥺 Sad for me...";
+        }
+
+        function answerYes() {
+            document.getElementById('result-text').innerText = "I know it! ❤️";
+            for(let i=0; i<30; i++) {
+                setTimeout(createBalloon, i * 100);
+            }
+        }
+
+        function createBalloon() {
+            const b = document.createElement('div');
+            b.className = 'balloon';
+            b.innerText = '🎈';
+            b.style.left = Math.random() * 100 + 'vw';
+            b.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
